@@ -13,7 +13,7 @@ Développer une application E-Learning complète avec :
 
 - **Framework** : Symfony 7.4
 - **ORM** : Doctrine
-- **Base de données** : SQLite (développement) / MySQL (production)
+- **Base de données** : MySQL (production)
 - **Frontend** : Bootstrap 5 + Twig
 - **Upload** : VichUploaderBundle
 - **Sécurité** : Symfony Security Bundle

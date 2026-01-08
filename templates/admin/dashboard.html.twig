@@ -1,0 +1,336 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Admin - {{ parent() }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold">
+                <i class="bi bi-shield-check me-3"></i>Dashboard Administrateur
+            </h1>
+            <p class="lead text-muted">Supervision et gestion de la plateforme</p>
+        </div>
+    </div>
+
+    <!-- Statistics Overview Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="mb-0" id="stat-users">{{ stats.total_users }}</h3>
+                            <p class="mb-0">Utilisateurs</p>
+                        </div>
+                        <i class="bi bi-people" style="font-size: 2rem; opacity: 0.7;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="mb-0" id="stat-courses">{{ stats.total_courses }}</h3>
+                            <p class="mb-0">Cours</p>
+                        </div>
+                        <i class="bi bi-book" style="font-size: 2rem; opacity: 0.7;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="mb-0" id="stat-rating">{{ stats.average_rating ? stats.average_rating|number_format(1) : 'N/A' }}</h3>
+                            <p class="mb-0">Note moyenne</p>
+                        </div>
+                        <i class="bi bi-star" style="font-size: 2rem; opacity: 0.7;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row g-4 mb-5">
+        <!-- Users Distribution Chart -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-people me-2"></i>Répartition des utilisateurs</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="usersChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Courses by Subject Chart -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-bar-chart me-2"></i>Cours par matière</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="subjectsChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Management Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-people-fill me-2"></i>Gestion des utilisateurs
+                    </h3>
+                </div>
+                <div class="card-body">
+                    {% if users.items %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nom complet</th>
+                                        <th>Email</th>
+                                        <th>Rôle</th>
+                                        <th>Inscription</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for user in users %}
+                                        <tr>
+                                            <td><span class="badge bg-secondary">#{{ user.id }}</span></td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="bg-{{ user.isTeacher ? 'success' : 'primary' }} rounded-circle p-2 me-2">
+                                                        <i class="bi bi-{{ user.isAdmin ? 'shield-check' : (user.isTeacher ? 'mortarboard' : 'person') }} text-white"></i>
+                                                    </div>
+                                                    <strong>{{ user.fullName }}</strong>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <small class="text-muted">{{ user.email }}</small>
+                                            </td>
+                                            <td>
+                                                {% if user.isAdmin %}
+                                                    <span class="badge bg-danger">Admin</span>
+                                                {% elseif user.isTeacher %}
+                                                    <span class="badge bg-success">Enseignant</span>
+                                                {% else %}
+                                                    <span class="badge bg-primary">Étudiant</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <small class="text-muted">{{ user.createdAt|date('d/m/Y') }}</small>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <a href="{{ path('app_admin_user_details', {id: user.id}) }}" 
+                                                       class="btn btn-sm btn-outline-info" title="Détails">
+                                                        <i class="bi bi-eye"></i>
+                                                    </a>
+                                                    <a href="{{ path('app_admin_user_edit', {id: user.id}) }}" 
+                                                       class="btn btn-sm btn-outline-warning" title="Modifier">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </a>
+                                                    {% if user != app.user %}
+                                                        <form method="post" action="{{ path('app_admin_user_delete', {id: user.id}) }}" 
+                                                              class="d-inline" 
+                                                              onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer {{ user.fullName }} ?');">
+                                                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ user.id) }}">
+                                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                                                <i class="bi bi-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    {% else %}
+                                                        <button class="btn btn-sm btn-outline-danger" disabled title="Vous ne pouvez pas vous supprimer">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    {% endif %}
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="d-flex justify-content-center mt-4">
+                            {{ knp_pagination_render(users) }}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-people text-muted" style="font-size: 4rem;"></i>
+                            <h4 class="mt-3">Aucun utilisateur</h4>
+                            <p class="text-muted">Aucun utilisateur trouvé dans la base de données.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Configuration commune pour tous les graphiques
+    Chart.defaults.font.family = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+    Chart.defaults.color = '#6c757d';
+
+    let usersChart, subjectsChart;
+
+    // Fonction pour initialiser les graphiques
+    function initCharts(stats, coursesBySubject) {
+        // Graphique des utilisateurs (Doughnut)
+        const usersCtx = document.getElementById('usersChart').getContext('2d');
+        if (usersChart) {
+            usersChart.destroy();
+        }
+        usersChart = new Chart(usersCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Enseignants', 'Étudiants'],
+                datasets: [{
+                    data: [stats.total_teachers, stats.total_students],
+                    backgroundColor: ['#28a745', '#007bff'],
+                    borderWidth: 3,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true,
+                            font: {
+                                size: 14
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Graphique des cours par matière (Bar)
+        const subjectsCtx = document.getElementById('subjectsChart').getContext('2d');
+        if (subjectsChart) {
+            subjectsChart.destroy();
+        }
+        
+        const subjectLabels = coursesBySubject.slice(0, 6).map(subject => subject.name.slice(0, 10));
+        const subjectData = coursesBySubject.slice(0, 6).map(subject => subject.courseCount);
+        
+        subjectsChart = new Chart(subjectsCtx, {
+            type: 'bar',
+            data: {
+                labels: subjectLabels.length > 0 ? subjectLabels : ['Math', 'Info', 'Physique', 'Français'],
+                datasets: [{
+                    label: 'Nombre de cours',
+                    data: subjectData.length > 0 ? subjectData : [5, 8, 3, 6],
+                    backgroundColor: '#28a745',
+                    borderColor: '#1e7e34',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            maxRotation: 45
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Fonction pour mettre à jour les statistiques
+    function updateStats() {
+        fetch('{{ path('app_admin_api_stats') }}')
+            .then(response => response.json())
+            .then(data => {
+                // Mettre à jour les cartes de statistiques
+                document.getElementById('stat-users').textContent = data.stats.total_users;
+                document.getElementById('stat-courses').textContent = data.stats.total_courses;
+                document.getElementById('stat-rating').textContent = data.stats.average_rating ? 
+                    parseFloat(data.stats.average_rating).toFixed(1) : 'N/A';
+
+                // Mettre à jour les graphiques
+                initCharts(data.stats, data.courses_by_subject);
+            })
+            .catch(error => {
+                console.error('Erreur lors de la mise à jour des statistiques:', error);
+            });
+    }
+
+    // Initialisation avec les données actuelles
+    const initialStats = {
+        total_teachers: {{ stats.total_teachers }},
+        total_students: {{ stats.total_students }}
+    };
+    
+    const initialCoursesBySubject = [
+        {% if courses_by_subject %}
+            {% for subject_stat in courses_by_subject|slice(0, 6) %}
+                {name: '{{ subject_stat.name|slice(0, 10) }}', courseCount: {{ subject_stat.courseCount }}}{% if not loop.last %},{% endif %}
+            {% endfor %}
+        {% endif %}
+    ];
+
+    initCharts(initialStats, initialCoursesBySubject);
+
+    // Rafraîchissement automatique toutes les 30 secondes
+    setInterval(updateStats, 30000);
+});
+
+// CSS pour l'animation de rotation
+const style = document.createElement('style');
+style.textContent = `
+    .spin {
+        animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+`;
+document.head.appendChild(style);
+</script>
+{% endblock %}

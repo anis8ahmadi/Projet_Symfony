@@ -1,0 +1,169 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 fw-bold mb-4">À propos de E-Learning</h1>
+            <p class="lead text-muted">Une plateforme d'apprentissage moderne et sécurisée</p>
+        </div>
+    </div>
+
+    <!-- Mission Section -->
+    <div class="row mb-5">
+        <div class="col-lg-6">
+            <h2 class="fw-bold mb-4">Notre Mission</h2>
+            <p class="mb-4">
+                E-Learning est une plateforme éducative innovante conçue pour démocratiser l'accès à l'éducation de qualité. 
+                Notre mission est de connecter les enseignants passionnés avec des étudiants motivés dans un environnement 
+                d'apprentissage sécurisé et interactif.
+            </p>
+            <p class="mb-4">
+                Nous croyons que l'éducation est la clé du développement personnel et professionnel. C'est pourquoi nous 
+                nous efforçons de fournir une plateforme qui facilite l'échange de connaissances et encourage 
+                l'apprentissage continu.
+            </p>
+        </div>
+        <div class="col-lg-6">
+            <div class="bg-primary rounded p-4 text-white">
+                <h3 class="mb-4">Nos Valeurs</h3>
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <i class="bi bi-shield-check me-3"></i>
+                        <strong>Sécurité :</strong> Protection des données et confidentialité
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-award me-3"></i>
+                        <strong>Qualité :</strong> Contenu éducatif de haute qualité
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-people me-3"></i>
+                        <strong>Communauté :</strong> Environnement collaboratif et bienveillant
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-lightbulb me-3"></i>
+                        <strong>Innovation :</strong> Technologies modernes au service de l'éducation
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="fw-bold text-center mb-5">Fonctionnalités Principales</h2>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-mortarboard text-primary mb-3" style="font-size: 3rem;"></i>
+                    <h4>Cours Interactifs</h4>
+                    <p class="text-muted">
+                        Accédez à des cours enrichis avec des ressources PDF et vidéos, 
+                        créés par des enseignants experts dans leur domaine.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-star text-primary mb-3" style="font-size: 3rem;"></i>
+                    <h4>Système d'Évaluation</h4>
+                    <p class="text-muted">
+                        Donnez votre avis sur les cours suivis et aidez la communauté 
+                        à identifier les meilleures ressources éducatives.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-graph-up text-primary mb-3" style="font-size: 3rem;"></i>
+                    <h4>Suivi des Progrès</h4>
+                    <p class="text-muted">
+                        Suivez votre progression avec des tableaux de bord personnalisés 
+                        pour étudiants et enseignants.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body p-5">
+                    <h2 class="fw-bold text-center mb-4">Technologies Utilisées</h2>
+                    <div class="row text-center">
+                        <div class="col-md-3 mb-3">
+                            <i class="bi bi-code-square text-primary" style="font-size: 2rem;"></i>
+                            <h5 class="mt-2">Symfony</h5>
+                            <p class="text-muted small">Framework PHP moderne</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <i class="bi bi-database text-success" style="font-size: 2rem;"></i>
+                            <h5 class="mt-2">Doctrine ORM</h5>
+                            <p class="text-muted small">Gestion de base de données</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <i class="bi bi-bootstrap text-info" style="font-size: 2rem;"></i>
+                            <h5 class="mt-2">Bootstrap</h5>
+                            <p class="text-muted small">Interface responsive</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <i class="bi bi-shield-lock text-warning" style="font-size: 2rem;"></i>
+                            <h5 class="mt-2">Sécurité</h5>
+                            <p class="text-muted small">Protection avancée</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="bi bi-shield-check me-2"></i>Sécurité et Confidentialité</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Mesures de Sécurité</h5>
+                            <ul>
+                                <li>Protection contre les attaques XSS (Cross-Site Scripting)</li>
+                                <li>Prévention des injections SQL</li>
+                                <li>Protection CSRF (Cross-Site Request Forgery)</li>
+                                <li>Authentification sécurisée avec hashage des mots de passe</li>
+                                <li>Validation stricte des formulaires</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Confidentialité des Données</h5>
+                            <ul>
+                                <li>Chiffrement des données sensibles</li>
+                                <li>Accès contrôlé par rôles utilisateur</li>
+                                <li>Upload sécurisé des fichiers</li>
+                                <li>Sessions sécurisées</li>
+                                <li>Conformité aux bonnes pratiques de sécurité</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

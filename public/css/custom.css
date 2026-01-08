@@ -1,0 +1,885 @@
+/* 🌍 E-Learning Platform - Palette Couleurs de Terre Détaillée */
+
+:root {
+    /* 🎓 Palette principale */
+    --primary-color: #6B4F3F;          /* Brun Terre - Identité principale */
+    --secondary-color: #A97142;        /* Terre Cuite - Sections secondaires */
+    --accent-color: #D4A373;           /* Ocre Doré - Boutons importants/CTA */
+    --background-color: #FFFFFF;       /* Blanc Pur - Background global */
+    --card-color: #FFFDF8;             /* Blanc Cassé - Cards/Cours */
+    
+    /* Navigation & Structure */
+    --navbar-header-color: #5A3E2B;    /* Brun Foncé - Navbar/Header stabilité */
+    --footer-color: #3E2C23;           /* Brun Profond - Footer */
+    --background-beige: #FAF3E0;       /* Beige Sable - Background principal */
+    
+    /* Texte */
+    --text-primary: #3E2C23;           /* Brun Très Foncé - Lisibilité */
+    --text-secondary: #7A6F66;         /* Gris Chaud - Infos secondaires */
+    --link-color: #A97142;             /* Terre Cuite - Navigation */
+    --link-hover: #D4A373;             /* Ocre - Interaction hover */
+    
+    /* Bordures & Séparateurs */
+    --border-color: #E6D5B8;           /* Beige Foncé - Border/Divider */
+    --light-accent: #F5F0E8;           /* Beige Très Clair */
+    
+    /* États système */
+    --success-color: #7C8B5A;          /* Vert Olive - Succès/validé */
+    --warning-color: #C08457;          /* Ocre Foncé - Attention */
+    --danger-color: #9B4A3C;           /* Rouge Terre - Erreurs */
+    --info-color: #B08968;             /* Brun Clair - Messages info */
+    --disabled-color: #BFB6AA;         /* Gris Terre - Éléments inactifs */
+    
+    /* Tables */
+    --table-header: #EFE1C6;           /* Beige Doré - Table headers */
+    --table-hover: #F3EAD7;            /* Sable - Table row hover */
+    
+    /* Variations hover */
+    --primary-hover: #5a4235;
+    --secondary-hover: #956238;
+    --accent-hover: #c99660;
+    --success-hover: #6d7a4d;
+    --warning-hover: #b5784a;
+    --danger-hover: #8a4235;
+    --info-hover: #9e7a5b;
+    
+    /* 🎓 Couleurs spécifiques par rôle */
+    /* 👨‍🎓 Étudiant */
+    --student-cta: #D4A373;            /* Bouton S'abonner/Continuer */
+    --student-progress: #7C8B5A;       /* Progression */
+    --student-card: #FFFDF8;           /* Carte cours */
+    
+    /* 👩‍🏫 Enseignant */
+    --teacher-actions: #A97142;        /* Actions (Ajouter cours) */
+    --teacher-stats: #6B4F3F;          /* Statistiques */
+    
+    /* 🛠️ Admin */
+    --admin-sidebar: #5A3E2B;          /* Sidebar */
+    --admin-tables: #EFE1C6;           /* Tables */
+    --admin-critical: #9B4A3C;         /* Actions critiques */
+}
+
+/* Override Bootstrap variables */
+body {
+    background-color: var(--light-accent);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+/* Main content area with subtle earth background */
+main {
+    background-color: var(--light-accent);
+    min-height: calc(100vh - 200px);
+    padding: 0;
+}
+
+/* Primary colors */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(107, 79, 63, 0.2);
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.border-primary {
+    border-color: var(--primary-color) !important;
+}
+
+/* Secondary colors */
+.btn-secondary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: white;
+    font-weight: 500;
+}
+
+.btn-secondary:hover, .btn-secondary:focus {
+    background-color: var(--secondary-hover);
+    border-color: var(--secondary-hover);
+    transform: translateY(-1px);
+}
+
+.bg-secondary {
+    background-color: var(--secondary-color) !important;
+}
+
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+/* Success colors */
+.btn-success {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    color: white;
+    font-weight: 500;
+}
+
+.btn-success:hover {
+    background-color: var(--success-hover);
+    border-color: var(--success-hover);
+    transform: translateY(-1px);
+}
+
+.bg-success {
+    background-color: var(--success-color) !important;
+}
+
+/* Warning colors */
+.btn-warning {
+    background-color: var(--warning-color);
+    border-color: var(--warning-color);
+    color: white;
+    font-weight: 500;
+}
+
+.btn-warning:hover {
+    background-color: var(--warning-hover);
+    border-color: var(--warning-hover);
+    transform: translateY(-1px);
+}
+
+.bg-warning {
+    background-color: var(--warning-color) !important;
+    color: white !important;
+}
+
+/* Info colors */
+.btn-info {
+    background-color: var(--info-color);
+    border-color: var(--info-color);
+    color: white;
+    font-weight: 500;
+}
+
+.btn-info:hover {
+    background-color: var(--info-hover);
+    border-color: var(--info-hover);
+    transform: translateY(-1px);
+}
+
+.bg-info {
+    background-color: var(--info-color) !important;
+}
+
+/* Danger colors */
+.btn-danger {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+    color: white;
+    font-weight: 500;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+    border-color: var(--danger-hover);
+    transform: translateY(-1px);
+}
+
+.bg-danger {
+    background-color: var(--danger-color) !important;
+}
+
+/* Outline buttons */
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-outline-secondary {
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: white;
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-color);
+    border: 1px solid rgba(107, 79, 63, 0.15);
+    box-shadow: 0 2px 8px rgba(107, 79, 63, 0.08);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 16px rgba(107, 79, 63, 0.12);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    background-color: var(--light-accent);
+    border-bottom: 1px solid rgba(107, 79, 63, 0.15);
+    border-radius: 12px 12px 0 0 !important;
+    font-weight: 600;
+}
+
+.card-header.bg-primary {
+    background-color: var(--primary-color) !important;
+    color: white;
+}
+
+.card-header.bg-success {
+    background-color: var(--success-color) !important;
+    color: white;
+}
+
+.card-header.bg-warning {
+    background-color: var(--warning-color) !important;
+    color: var(--text-primary);
+}
+
+.card-header.bg-info {
+    background-color: var(--info-color) !important;
+    color: white;
+}
+
+/* Navigation */
+.navbar {
+    background-color: var(--card-color) !important;
+    border-bottom: 3px solid var(--navbar-header-color);
+    box-shadow: 0 2px 12px rgba(90, 62, 43, 0.1);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    color: var(--navbar-header-color) !important;
+    font-weight: 700;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    color: var(--primary-color) !important;
+    transform: scale(1.05);
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-primary) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--link-color) !important;
+    background-color: var(--light-accent);
+}
+
+.dropdown-menu {
+    background-color: var(--card-color);
+    border: 1px solid rgba(107, 79, 63, 0.15);
+    box-shadow: 0 4px 16px rgba(107, 79, 63, 0.15);
+    border-radius: 8px;
+}
+
+.dropdown-item {
+    color: var(--text-primary);
+    padding: 0.75rem 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+    background-color: var(--light-accent);
+    color: var(--primary-color);
+}
+
+/* Forms */
+.form-control {
+    background-color: var(--background-color);
+    border: 2px solid rgba(107, 79, 63, 0.2);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background-color: var(--background-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(107, 79, 63, 0.15);
+    color: var(--text-primary);
+}
+
+.form-select {
+    background-color: var(--background-color);
+    border: 2px solid rgba(107, 79, 63, 0.2);
+    color: var(--text-primary);
+    border-radius: 8px;
+}
+
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(107, 79, 63, 0.15);
+}
+
+.form-label {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+}
+
+.badge.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.badge.bg-secondary {
+    background-color: var(--secondary-color) !important;
+}
+
+.badge.bg-success {
+    background-color: var(--success-color) !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--warning-color) !important;
+    color: var(--text-primary) !important;
+}
+
+.badge.bg-info {
+    background-color: var(--info-color) !important;
+}
+
+.badge.bg-danger {
+    background-color: var(--danger-color) !important;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+    border-width: 2px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: rgba(125, 107, 71, 0.1);
+    border-color: var(--success-color);
+    color: var(--text-primary);
+}
+
+.alert-warning {
+    background-color: rgba(230, 177, 122, 0.1);
+    border-color: var(--warning-color);
+    color: var(--text-primary);
+}
+
+.alert-danger {
+    background-color: rgba(200, 90, 84, 0.1);
+    border-color: var(--danger-color);
+    color: var(--text-primary);
+}
+
+.alert-info {
+    background-color: rgba(139, 115, 85, 0.1);
+    border-color: var(--info-color);
+    color: var(--text-primary);
+}
+
+/* Tables */
+.table {
+    color: var(--text-primary);
+    background-color: var(--background-color);
+}
+
+.table-dark {
+    background-color: var(--navbar-header-color);
+    color: white;
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--table-hover);
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: var(--text-primary);
+    background-color: var(--table-header);
+}
+
+.table thead th {
+    background-color: var(--table-header);
+    border-bottom: 2px solid var(--border-color);
+    font-weight: 700;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > td,
+.table-striped > tbody > tr:nth-of-type(odd) > th {
+    background-color: rgba(239, 225, 198, 0.3);
+}
+
+/* Pagination */
+.page-link {
+    color: var(--primary-color);
+    background-color: var(--background-color);
+    border: 1px solid rgba(107, 79, 63, 0.25);
+    border-radius: 6px;
+    margin: 0 2px;
+    font-weight: 500;
+}
+
+.page-link:hover {
+    color: white;
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Links */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* Text utilities */
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.lead {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* Hero section */
+.hero-section {
+    background: linear-gradient(135deg, var(--background-color) 0%, var(--light-accent) 100%);
+    border-radius: 0 0 24px 24px;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--footer-color);
+    color: white;
+}
+
+/* Custom academic styling */
+.academic-card {
+    background: var(--card-color);
+    border: 2px solid rgba(107, 79, 63, 0.1);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.academic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(107, 79, 63, 0.15);
+    border-color: var(--primary-color);
+}
+
+.academic-badge {
+    background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+    color: var(--text-primary);
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 0.4rem 0.8rem;
+}
+
+/* Stars rating */
+.text-warning {
+    color: var(--accent-color) !important;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background-color: var(--light-accent);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    color: var(--text-secondary);
+}
+
+.breadcrumb-item.active {
+    color: var(--text-secondary);
+}
+
+/* Display headings */
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* Section dividers */
+hr {
+    border-color: rgba(107, 79, 63, 0.2);
+    margin: 2rem 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-accent);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .btn-group .btn {
+        width: auto;
+        margin-bottom: 0;
+    }
+}
+
+/* Loading states */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Focus states for accessibility */
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* 🎓 Styles spécifiques par rôle */
+
+/* 👨‍🎓 Étudiant - Couleurs CTA et progression */
+.student-cta,
+.btn-student-primary {
+    background-color: var(--student-cta) !important;
+    border-color: var(--student-cta) !important;
+    color: var(--text-primary) !important;
+    font-weight: 600;
+}
+
+.student-cta:hover,
+.btn-student-primary:hover {
+    background-color: var(--accent-hover) !important;
+    border-color: var(--accent-hover) !important;
+    transform: translateY(-1px);
+}
+
+.student-progress {
+    background-color: var(--student-progress) !important;
+    color: white !important;
+}
+
+.student-card {
+    background-color: var(--student-card);
+    border: 2px solid rgba(212, 163, 115, 0.2);
+}
+
+.student-card:hover {
+    border-color: var(--student-cta);
+    box-shadow: 0 4px 16px rgba(212, 163, 115, 0.15);
+}
+
+/* 👩‍🏫 Enseignant - Actions et statistiques */
+.teacher-actions,
+.btn-teacher-primary {
+    background-color: var(--teacher-actions) !important;
+    border-color: var(--teacher-actions) !important;
+    color: white !important;
+    font-weight: 600;
+}
+
+.teacher-actions:hover,
+.btn-teacher-primary:hover {
+    background-color: var(--secondary-hover) !important;
+    border-color: var(--secondary-hover) !important;
+    transform: translateY(-1px);
+}
+
+.teacher-stats {
+    background-color: var(--teacher-stats) !important;
+    color: white !important;
+}
+
+.teacher-dashboard .card-header {
+    background-color: var(--teacher-actions) !important;
+    color: white !important;
+}
+
+/* 🛠️ Admin - Interface et actions critiques */
+.admin-sidebar {
+    background-color: var(--admin-sidebar) !important;
+    color: white !important;
+}
+
+.admin-sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    color: white !important;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.admin-tables {
+    background-color: var(--admin-tables) !important;
+}
+
+.admin-critical,
+.btn-admin-critical {
+    background-color: var(--admin-critical) !important;
+    border-color: var(--admin-critical) !important;
+    color: white !important;
+    font-weight: 600;
+}
+
+.admin-critical:hover,
+.btn-admin-critical:hover {
+    background-color: var(--danger-hover) !important;
+    border-color: var(--danger-hover) !important;
+    transform: translateY(-1px);
+}
+
+.admin-dashboard .card-header {
+    background-color: var(--admin-sidebar) !important;
+    color: white !important;
+}
+
+/* Améliorations des bordures et séparateurs */
+.border,
+.card,
+.form-control,
+.form-select {
+    border-color: var(--border-color) !important;
+}
+
+.border-top {
+    border-top-color: var(--border-color) !important;
+}
+
+.border-bottom {
+    border-bottom-color: var(--border-color) !important;
+}
+
+.border-start {
+    border-left-color: var(--border-color) !important;
+}
+
+.border-end {
+    border-right-color: var(--border-color) !important;
+}
+
+/* Améliorations des liens */
+a {
+    color: var(--link-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+}
+
+/* Éléments désactivés */
+.disabled,
+.btn:disabled,
+.form-control:disabled,
+.form-select:disabled {
+    background-color: var(--disabled-color) !important;
+    border-color: var(--disabled-color) !important;
+    color: rgba(62, 44, 35, 0.6) !important;
+    opacity: 0.7;
+}
+
+/* Améliorations des alertes avec les nouvelles couleurs */
+.alert-success {
+    background-color: rgba(124, 139, 90, 0.1);
+    border-color: var(--success-color);
+    color: var(--text-primary);
+}
+
+.alert-warning {
+    background-color: rgba(192, 132, 87, 0.1);
+    border-color: var(--warning-color);
+    color: var(--text-primary);
+}
+
+.alert-danger {
+    background-color: rgba(155, 74, 60, 0.1);
+    border-color: var(--danger-color);
+    color: var(--text-primary);
+}
+
+.alert-info {
+    background-color: rgba(176, 137, 104, 0.1);
+    border-color: var(--info-color);
+    color: var(--text-primary);
+}
+
+/* Améliorations des badges avec les nouvelles couleurs */
+.badge.bg-success {
+    background-color: var(--success-color) !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--warning-color) !important;
+    color: white !important;
+}
+
+.badge.bg-danger {
+    background-color: var(--danger-color) !important;
+}
+
+.badge.bg-info {
+    background-color: var(--info-color) !important;
+}
+
+/* Améliorations de l'accessibilité et focus */
+.btn:focus,
+.form-control:focus,
+.form-select:focus,
+.nav-link:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0.2rem rgba(212, 163, 115, 0.25);
+}
+
+/* Améliorations responsive pour les rôles */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        position: static !important;
+        width: 100% !important;
+    }
+    
+    .teacher-actions,
+    .student-cta,
+    .admin-critical {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .btn-group .teacher-actions,
+    .btn-group .student-cta,
+    .btn-group .admin-critical {
+        width: auto;
+        margin-bottom: 0;
+    }
+}
+
+/* Animations et transitions améliorées */
+.card,
+.btn,
+.nav-link,
+.dropdown-item,
+.form-control,
+.form-select {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Ombres cohérentes avec la palette terre */
+.shadow-sm {
+    box-shadow: 0 0.125rem 0.25rem rgba(90, 62, 43, 0.075) !important;
+}
+
+.shadow {
+    box-shadow: 0 0.5rem 1rem rgba(90, 62, 43, 0.15) !important;
+}
+
+.shadow-lg {
+    box-shadow: 0 1rem 3rem rgba(90, 62, 43, 0.175) !important;
+}
+
+/* Améliorations finales pour la cohérence */
+.text-warning {
+    color: var(--accent-color) !important;
+}
+
+.bg-light {
+    background-color: var(--light-accent) !important;
+}
+
+.bg-dark {
+    background-color: var(--footer-color) !important;
+}
+
+/* Scrollbar personnalisée avec les couleurs terre */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-accent);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--navbar-header-color);
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--light-accent);
+}

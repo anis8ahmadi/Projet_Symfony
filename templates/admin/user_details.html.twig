@@ -1,0 +1,178 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails utilisateur - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-6 fw-bold">
+                <i class="bi bi-person-circle me-3"></i>Détails de l'utilisateur
+            </h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('app_admin_dashboard') }}">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Détails utilisateur</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- User Information -->
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-person me-2"></i>Informations personnelles
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Nom complet</h6>
+                            <p class="fw-bold">{{ user.fullName }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Email</h6>
+                            <p class="fw-bold">{{ user.email }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Prénom</h6>
+                            <p>{{ user.firstName }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Nom</h6>
+                            <p>{{ user.lastName }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Rôle</h6>
+                            <p>
+                                {% if user.isAdmin %}
+                                    <span class="badge bg-danger">Administrateur</span>
+                                {% elseif user.isTeacher %}
+                                    <span class="badge bg-success">Enseignant</span>
+                                {% else %}
+                                    <span class="badge bg-primary">Étudiant</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Date d'inscription</h6>
+                            <p>{{ user.createdAt|date('d/m/Y à H:i') }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Statistics -->
+            {% if user.isTeacher %}
+                <div class="card mt-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-book me-2"></i>Activité enseignant
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-4">
+                                <h4 class="text-success">{{ user.courses|length }}</h4>
+                                <p class="text-muted mb-0">Cours créés</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4 class="text-info">
+                                    {% set totalEnrollments = 0 %}
+                                    {% for course in user.courses %}
+                                        {% set totalEnrollments = totalEnrollments + course.enrollments|length %}
+                                    {% endfor %}
+                                    {{ totalEnrollments }}
+                                </h4>
+                                <p class="text-muted mb-0">Étudiants inscrits</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4 class="text-warning">
+                                    {% set totalReviews = 0 %}
+                                    {% for course in user.courses %}
+                                        {% set totalReviews = totalReviews + course.reviews|length %}
+                                    {% endfor %}
+                                    {{ totalReviews }}
+                                </h4>
+                                <p class="text-muted mb-0">Avis reçus</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% elseif user.isStudent %}
+                <div class="card mt-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-mortarboard me-2"></i>Activité étudiant
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-6">
+                                <h4 class="text-primary">{{ user.enrollments|length }}</h4>
+                                <p class="text-muted mb-0">Cours suivis</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h4 class="text-warning">{{ user.reviews|length }}</h4>
+                                <p class="text-muted mb-0">Avis donnés</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-gear me-2"></i>Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ path('app_admin_user_edit', {id: user.id}) }}" class="btn btn-warning">
+                            <i class="bi bi-pencil me-2"></i>Modifier
+                        </a>
+                        
+                        {% if user != app.user %}
+                            <form method="post" action="{{ path('app_admin_user_delete', {id: user.id}) }}" 
+                                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ user.id) }}">
+                                <button type="submit" class="btn btn-danger w-100">
+                                    <i class="bi bi-trash me-2"></i>Supprimer
+                                </button>
+                            </form>
+                        {% else %}
+                            <button class="btn btn-danger" disabled title="Vous ne pouvez pas supprimer votre propre compte">
+                                <i class="bi bi-trash me-2"></i>Supprimer (Interdit)
+                            </button>
+                        {% endif %}
+                        
+                        <a href="{{ path('app_admin_dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Retour au dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Info -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6><i class="bi bi-info-circle me-2"></i>Informations rapides</h6>
+                </div>
+                <div class="card-body">
+                    <small class="text-muted">
+                        <strong>ID:</strong> {{ user.id }}<br>
+                        <strong>Créé:</strong> {{ user.createdAt|date('d/m/Y') }}<br>
+                        <strong>Type:</strong> {{ user.isTeacher ? 'Enseignant' : 'Étudiant' }}
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

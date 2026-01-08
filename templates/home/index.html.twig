@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - {{ parent() }}{% endblock %}
+
+{% block body %}
+<!-- Hero Section -->
+<section class="bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    Apprenez avec E-Learning
+                </h1>
+                <p class="lead mb-4">
+                    Découvrez une plateforme d'apprentissage moderne et sécurisée. 
+                    Accédez à des cours de qualité dispensés par des enseignants experts.
+                </p>
+                <div class="d-flex gap-3">
+                    {% if not app.user %}
+                        <a href="{{ path('app_register') }}" class="btn btn-light btn-lg">
+                            <i class="bi bi-person-plus me-2"></i>S'inscrire
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="bi bi-mortarboard-fill" style="font-size: 12rem; opacity: 0.8;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold">Pourquoi nous choisir ?</h2>
+                <p class="lead text-muted">Une plateforme conçue pour l'excellence éducative</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-shield-check text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h4>Sécurisé</h4>
+                        <p class="text-muted">
+                            Plateforme sécurisée avec protection contre XSS, CSRF et injection SQL.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-people text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h4>Communauté</h4>
+                        <p class="text-muted">
+                            Rejoignez une communauté d'apprenants et d'enseignants passionnés.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-award text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h4>Qualité</h4>
+                        <p class="text-muted">
+                            Cours de haute qualité avec ressources PDF et vidéos intégrées.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+{% if not app.user %}
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="display-6 fw-bold mb-4">Prêt à commencer ?</h2>
+        <p class="lead mb-4">
+            Rejoignez notre communauté d'apprenants et commencez votre parcours éducatif dès aujourd'hui.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ path('app_register') }}" class="btn btn-light btn-lg">
+                <i class="bi bi-person-plus me-2"></i>Créer un compte
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

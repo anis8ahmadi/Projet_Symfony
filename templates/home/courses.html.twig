@@ -1,0 +1,151 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tous les cours - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold">Catalogue des cours</h1>
+            <p class="lead text-muted">Découvrez tous nos cours disponibles</p>
+        </div>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <form method="GET" class="row g-3">
+                        <div class="col-md-4">
+                            <label for="search" class="form-label">Rechercher</label>
+                            <input type="text" class="form-control" id="search" name="search" 
+                                   value="{{ current_search }}" placeholder="Titre, description, enseignant...">
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <label for="subject" class="form-label">Matière</label>
+                            <select class="form-select" id="subject" name="subject">
+                                <option value="">Toutes les matières</option>
+                                {% for subject in subjects %}
+                                    <option value="{{ subject.name }}" {{ current_subject == subject.name ? 'selected' : '' }}>
+                                        {{ subject.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <label for="level" class="form-label">Niveau</label>
+                            <select class="form-select" id="level" name="level">
+                                <option value="">Tous les niveaux</option>
+                                {% for level in levels %}
+                                    <option value="{{ level }}" {{ current_level == level ? 'selected' : '' }}>
+                                        {{ level }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-search me-2"></i>Rechercher
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <p class="text-muted">
+                {{ courses|length }} cours trouvé{{ courses|length > 1 ? 's' : '' }}
+                {% if current_search or current_subject or current_level %}
+                    <a href="{{ path('app_courses') }}" class="btn btn-sm btn-outline-secondary ms-2">
+                        <i class="bi bi-x-circle me-1"></i>Effacer les filtres
+                    </a>
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <!-- Courses Grid -->
+    {% if courses %}
+        <div class="row g-4">
+            {% for course in courses %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge bg-primary">{{ course.subject.name }}</span>
+                                {% if course.averageRating %}
+                                    <div class="text-warning">
+                                        {% for i in 1..5 %}
+                                            {% if i <= course.averageRating %}
+                                                <i class="bi bi-star-fill"></i>
+                                            {% else %}
+                                                <i class="bi bi-star"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                        <small class="text-muted ms-1">({{ course.averageRating }})</small>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <h5 class="card-title">{{ course.title }}</h5>
+                            <p class="card-text text-muted">
+                                {{ course.description|length > 120 ? course.description|slice(0, 120) ~ '...' : course.description }}
+                            </p>
+                            
+                            <div class="mb-3">
+                                <small class="text-muted d-block">
+                                    <i class="bi bi-person me-1"></i>{{ course.teacher.fullName }}
+                                </small>
+                                <small class="text-muted d-block">
+                                    <i class="bi bi-mortarboard me-1"></i>{{ course.schoolLevel }}
+                                </small>
+                                <small class="text-muted d-block">
+                                    <i class="bi bi-people me-1"></i>{{ course.enrollmentCount }} inscrit{{ course.enrollmentCount > 1 ? 's' : '' }}
+                                </small>
+                            </div>
+                            
+                            {% if course.fileName %}
+                                <div class="mb-2">
+                                    {% if course.isPdfFile %}
+                                        <span class="badge bg-danger">
+                                            <i class="bi bi-file-pdf me-1"></i>PDF
+                                        </span>
+                                    {% elseif course.isVideoFile %}
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-play-circle me-1"></i>Vidéo
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="card-footer bg-transparent">
+                            <a href="{{ path('app_course_show', {id: course.id}) }}" class="btn btn-primary w-100">
+                                <i class="bi bi-eye me-2"></i>Voir le cours
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-search text-muted" style="font-size: 4rem;"></i>
+            <h3 class="mt-3">Aucun cours trouvé</h3>
+            <p class="text-muted">Essayez de modifier vos critères de recherche.</p>
+            <a href="{{ path('app_courses') }}" class="btn btn-primary">
+                <i class="bi bi-arrow-left me-2"></i>Voir tous les cours
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-mortarboard-fill text-primary" style="font-size: 3rem;"></i>
+                        <h2 class="mt-2">Connexion</h2>
+                        <p class="text-muted">Accédez à votre compte</p>
+                    </div>
+
+                    {% if error %}
+                        <div class="alert alert-danger">
+                            {% if error.messageKey == 'Invalid CSRF token.' %}
+                                <strong>Erreur de sécurité :</strong> Le formulaire a expiré. Veuillez réessayer.
+                            {% else %}
+                                {{ error.messageKey|trans(error.messageData, 'security') }}
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label">Email</label>
+                            <input type="email" value="{{ last_username }}" name="_username" id="inputEmail" 
+                                   class="form-control" autocomplete="email" required autofocus>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputPassword" class="form-label">Mot de passe</label>
+                            <input type="password" name="_password" id="inputPassword" 
+                                   class="form-control" autocomplete="current-password" required>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" name="_remember_me" class="form-check-input" id="remember_me">
+                            <label class="form-check-label" for="remember_me">
+                                Se souvenir de moi
+                            </label>
+                        </div>
+
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                        <div class="d-grid">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="mb-0">Pas encore de compte ?</p>
+                        <a href="{{ path('app_register') }}" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-person-plus me-1"></i>Créer un compte
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Auto-refresh CSRF token if form has been open for too long
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    const csrfInput = document.querySelector('input[name="_csrf_token"]');
+    
+    if (form && csrfInput) {
+        // Refresh token every 10 minutes
+        setInterval(function() {
+            fetch('{{ path('app_login') }}')
+                .then(response => response.text())
+                .then(html => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+                    const newToken = doc.querySelector('input[name="_csrf_token"]');
+                    if (newToken) {
+                        csrfInput.value = newToken.value;
+                    }
+                })
+                .catch(error => console.log('CSRF token refresh failed:', error));
+        }, 600000); // 10 minutes
+    }
+});
+</script>
+{% endblock %}
